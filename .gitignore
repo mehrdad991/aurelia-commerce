@@ -1,0 +1,56 @@
+# .NET build output
+bin/
+obj/
+out/
+publish/
+artifacts/
+TestResults/
+*.trx
+coverage/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Packages
+packages/
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.npm
+.eslintcache
+
+# Environment and local secrets — never commit these
+.env
+.env.*
+!.env.example
+**/.env.local
+secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# Local databases, uploads and logs
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
+src/Store.API/wwwroot/uploads/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini

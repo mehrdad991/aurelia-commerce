@@ -1,0 +1,50 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: aurelia-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SQL_SA_PASSWORD:?Set SQL_SA_PASSWORD in .env (see .env.example)}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  store-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aurelia-api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      Database__AutoMigrateAndSeed: "true"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=AureliaCommerceDb;User Id=sa;Password=${SQL_SA_PASSWORD:?Set SQL_SA_PASSWORD in .env (see .env.example)};TrustServerCertificate=True;MultipleActiveResultSets=true"
+      Jwt__SecretKey: "${Jwt__SecretKey:?Set Jwt__SecretKey in .env (see .env.example)}"
+      Payments__MockGatewaySecret: "${Payments__MockGatewaySecret:?Set Payments__MockGatewaySecret in .env (see .env.example)}"
+      Cors__AllowedOrigins__0: "http://localhost:3000"
+    ports:
+      - "5050:8080"
+
+  store-web:
+    build:
+      context: ./src/Store.Web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_ORIGIN: "http://localhost:5050"
+        NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
+    container_name: aurelia-web
+    depends_on:
+      - store-api
+    ports:
+      - "3000:3000"
+
+volumes:
+  sqlserver_data:
