@@ -4,6 +4,16 @@ A full-stack e-commerce application: a Next.js storefront and admin console in f
 
 I built this project with the help of AI coding tools.
 
+## Quick start (Windows)
+
+Clone the repository and double-click **`run.bat`**. That's the whole setup.
+
+The script checks for the .NET 10 SDK and Node.js, generates the two signing secrets the API needs, and keeps them in user-secrets on your machine rather than anywhere in this repository. Then it starts the API, which creates and seeds its database, installs the frontend packages if this is a fresh clone, and starts the Next.js storefront. Your browser opens at `http://localhost:3000` once the shop is actually answering, and Swagger is at `http://localhost:5050/swagger`.
+
+The first run takes a few minutes because packages have to download, and the log shows you where it has got to. Later runs are quick, and re-running the script won't replace secrets you already have. If your connection drops during the frontend download, the install retries and picks up from the cache instead of starting over.
+
+The manual steps further down do exactly the same things by hand, if you'd rather see each piece.
+
 ## Features
 
 **Storefront**
@@ -91,7 +101,7 @@ dotnet ef database update --project src/Store.Infrastructure --startup-project s
 dotnet run --project src/Store.API
 ```
 
-The API listens on `http://localhost:5050`, with Swagger UI at `http://localhost:5050/swagger`. In development it also tries to start the Next.js dev server on port 3000 if nothing is already listening there; set `Frontend__AutoStartFromApi=false` if you'd rather run the frontend yourself.
+The API listens on `http://localhost:5050`, with Swagger UI at `http://localhost:5050/swagger`. In development it also starts the Next.js dev server on port 3000 if nothing is already listening there, installing the frontend packages first when `node_modules` isn't there yet, and it logs npm's and Next's errors rather than hiding them; set `Frontend__AutoStartFromApi=false` if you'd rather run the frontend yourself.
 
 ### 4. Start the frontend
 
