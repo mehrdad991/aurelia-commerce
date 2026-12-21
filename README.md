@@ -4,6 +4,16 @@ A full-stack e-commerce application: a Next.js storefront and admin console in f
 
 I built this project with the help of AI coding tools.
 
+## Screenshots
+
+The storefront, running locally with its seeded sample catalog:
+
+![Storefront home page](docs/screenshots/storefront.png)
+
+Product cards with pricing, discounts and ratings:
+
+![Product listing](docs/screenshots/products.png)
+
 ## Quick start (Windows)
 
 Clone the repository and double-click **`run.bat`**. That's the whole setup.
