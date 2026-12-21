@@ -14,6 +14,10 @@ Product cards with pricing, discounts and ratings:
 
 ![Product listing](docs/screenshots/products.png)
 
+The admin dashboard, showing seeded sample data and orders placed during local testing:
+
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
 ## Quick start (Windows)
 
 Clone the repository and double-click **`run.bat`**. That's the whole setup.
